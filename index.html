@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт сотрудников</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>Добавить сотрудника</h2>
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="firstName">Имя:</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Фамилия:</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Возраст:</label>
+                    <input type="number" id="age" min="18" max="80" required>
+                </div>
+                <div class="form-group">
+                    <label for="hasChildren">Наличие детей</label>
+                    <input type="checkbox" id="hasChildren">
+                </div>
+                <div class="form-group">
+                    <label for="position">Должность:</label>
+                    <select id="position" required>
+                        <option value="">Выберите...</option>
+                        <option value="Слесарь">Слесарь</option>
+                        <option value="Водитель">Водитель</option>
+                    </select>
+                </div>
+
+                <!-- Скрытое поле: Разряд слесаря -->
+                <div class="form-group hidden" id="gradeGroup">
+                    <label for="grade">Разряд слесаря (1-6):</label>
+                    <input type="number" id="grade" min="1" max="6" value="1">
+                </div>
+
+                <div class="form-group hidden" id="hasLicenseGroup">
+                    <label for="hasLicense">Наличие водительских прав</label>
+                    <input type="checkbox" id="hasLicense">
+                </div>
+
+                <!-- Скрытое поле: Категории прав -->
+                <div class="form-group hidden" id="licenseCategoriesGroup">
+                    <label for="licenseCategories">Категории прав (через запятую, например: B, C):</label>
+                    <input type="text" id="licenseCategories" placeholder="B, C, D">
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Оклад (₽):</label>
+                    <input type="number" id="salary" min="0" required>
+                </div>
+                <button type="submit">Добавить сотрудника</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h2>Список сотрудников</h2>
+            <table id="employeesTable">
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Фамилия</th>
+                        <th>Возраст</th>
+                        <th>Дети</th>
+                        <th>Должность</th>
+                        <th>Разряд</th>
+                        <th>Права</th>
+                        <th>Категории</th>
+                        <th>Оклад (₽)</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="employeesList">
+                    <tr>
+                        <td colspan="8" class="no-data">Пока нет добавленных сотрудников</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
